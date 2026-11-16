@@ -254,6 +254,8 @@ class Component extends DCLogic {
     let closed = false; try { closed = sessionStorage.getItem('sa_fab_tip') === 'closed'; } catch { /* storage blocked: show once per load */ }
     if (!closed) this._tip = setTimeout(() => this.setState({ fabTip: true }), 2500);
     this.watchKeyboard();
+    // 간편 상담: get the anti-bot token now, so the first click submits at once (server needs it to be 1.5s old).
+    if (window.SalesaidConsult?.enabled()) window.SalesaidConsult.prepare().catch(() => { /* retried on click */ });
   }
   componentWillUnmount() { clearTimeout(this._to); clearTimeout(this._tip); window.visualViewport?.removeEventListener('resize', this._kb); window.visualViewport?.removeEventListener('scroll', this._kb); }
   seo(p) {
