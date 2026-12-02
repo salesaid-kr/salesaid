@@ -212,16 +212,7 @@ class Component extends DCLogic {
   renderVals() {
     const S = this.state, F = S.f, O = this.CLAIMS_ORIGINAL;
     const valid = F.name.trim().length > 0 && /^01[016789]$/.test(F.p1) && /^\d{3,4}$/.test(F.p2) && /^\d{4}$/.test(F.p3);
-    const t = O ? {
-      sub: '대출 기록 없이, 신용등급 하락 걱정 없이.', main: '이제 기다리지 말고 바로 현금화하세요!', line: '오직 매출만으로 승부하는 소상공인 전용 자금 솔루션',
-      cards: [{ a: '대출 아님', b: '부채 영향 ZERO' }, { a: '익일 지급', b: '신속한 대금 지급' }, { a: '신용 무관', b: '매출로만 심사' }],
-      tags: ['#대출아님', '#익일지급', '#신용무관', '#소상공인희망', '#자산유동화'],
-      problems: ['카드 매출 정산까지 기다리기 힘드신 분', '추가 대출이 어려워 자금 확보가 막막하신 분', '신용등급 하락이 걱정되어 1금융권 외에는 망설여지시는 분'],
-      solSub: '대출이 아닌 ‘신용카드 매출 채권’을 먼저 사는 방식입니다.',
-      points: [{ a: '신용등급 영향 ZERO', b: '부채로 잡히지 않는 유동화 구조로 신용 점수를 보호합니다.' }, { a: '초스피드 익일 지급', b: '복잡한 서류 절차를 간소화하여 심사 후 즉시 지급합니다.' }, { a: '상환 부담 최소화', b: '매일 발생하는 카드 매출에서 신탁을 통하여 자동으로 상환됩니다.' }],
-      steps: [{ n: 1, a: '매출 조회', b: '여신금융협회 데이터를 통해 신속하게 매입 금액 확인' }, { n: 2, a: '서류 검토', b: '신탁 가능 여부 즉시 검토' }, { n: 3, a: '계약 체결', b: '실사 및 공정증서 작성' }, { n: 4, a: '자금 실행', b: '신탁 등록 완료 후 즉시 대금 지급' }],
-      faqs: [{ q: '대출 한도에 영향을 주나요?', a: '아니요, 신용카드 매출채권 매입 방식이므로 기존 대출 한도와 무관합니다.' }, { q: '얼마나 빨리 받을 수 있나요?', a: '서류 준비 완료 및 심사 통과 시 당일 지급도 가능합니다.' }]
-    } : {
+    const t = {
       sub: '소상공인(사업자)을 위한 안정적인 자금 흐름 지원', main: '세일사이드', line: '사업 운영 중 발생하는 자금 고민, 금전채권신탁을 통한 확정매출·장래매출 선정산의 이용 조건을 상담을 통해 확인해 보세요.',
       cards: [{ a: '장래매출 선정산', b: '누적 매출 기반 활용 검토' }, { a: '확정매출 선정산', b: '정산 전 매출대금 활용 검토' }, { a: '무료 상담', b: '조건은 상담 후 안내' }],
       tags: ['#자가보유우대', '#금전채권신탁', '#장래매출선정산', '#확정매출선정산', '#무료상담'],
@@ -247,7 +238,7 @@ class Component extends DCLogic {
       quickBtnText: S.sending ? '접수 중…' : '동의하고 신청하기', mLine: S.mChoice === 'yes' ? '마케팅 활용(선택) 동의 포함 · 변경은 제3자 제공 보기에서' : '마케팅 활용(선택) 미동의 · 변경은 제3자 제공 보기에서', allConsent: S.pChoice === 'yes' && S.mChoice === 'yes', onAllConsent: e => { const on = e.target.checked; this.setState({ pChoice: on ? 'yes' : '', mChoice: on ? 'yes' : '', xNeed: false }); }, pConsent: S.pChoice === 'yes', pVal: S.pChoice === 'yes' ? 'true' : '', mVal: S.mChoice === 'yes' ? 'true' : '', pYes: S.pChoice === 'yes', pNo: S.pChoice === 'no', mYes: S.mChoice === 'yes', mNo: S.mChoice === 'no', onPChoice: e => this.setState({ pChoice: e.target.value, xNeed: false }), onMChoice: e => this.setState({ mChoice: e.target.value, xNeed: false }), pModal: S.xModal === 'p', xNeed: S.xNeed, xNeedText: S.pChoice === 'yes' ? '마케팅 활용은 동의함 또는 동의하지 않음을 선택해 주세요.' : '제3자 제공에 동의하셔야 상담 신청이 진행됩니다.', openProvision: () => { this._xOpener = document.activeElement; this.setState({ xModal: 'p', xNeed: false }, () => document.getElementById('provision-ok')?.focus()); }, openProvisionBox: e => { e.preventDefault(); this._xOpener = document.activeElement; this.setState({ xModal: 'p', xNeed: false }, () => document.getElementById('provision-ok')?.focus()); }, closeExtra: () => this.setState({ xModal: '' }, () => this._xOpener?.isConnected && this._xOpener.focus({ preventScroll: true })), stopExtra: e => e.stopPropagation(), keepConsent: e => e.preventDefault(),
       quickSubmit: e => { e.preventDefault(); if (S.sending) return; if (this.state.pChoice !== 'yes' || !this.state.mChoice) { this._xOpener = document.activeElement; this.setState({ xModal: 'p', xNeed: true }, () => document.getElementById('provision-ok')?.focus()); return; } return this.submitForm(e.currentTarget || e.target); },
       toForm: e => { e.preventDefault(); if (window.matchMedia?.('(max-width:768px)').matches) { this.openSheet(); return; } this.scrollTo('contact'); if (e.detail === 0) setTimeout(() => document.querySelector('#consult-form input[name="name"]')?.focus({ preventScroll: true }), 450); },
-      table: [['대상고객', '신용카드매출이 발생하는 개인(법인)사업자'], ['연 령', '20세(군필자) 이상 ~'], ['신용등급', 'NICE, KCB 등급 무관'], ['사업년수', '3개월이상 (신규 창업자 상담후 진행가능)'], ['월 매출', '월 가맹점 카드매출 1,500만원 이상 (예외가능)'], ['장래매출 선정산\n가능금액', '1천만원 ~ 최대 3억원\n(일매출*10배 이상 / 자가 보유시 가능금액 상향)'], ['솔루션 수수료', '정율제 또는 정액제 (업종별·선정산 금액별 상이)'], ['채권 할인료', '5% ~'], ['중도상환수수료', '없음'], ['선정산 기간', '120일 이내 (예외 가능)'], ['납부 방식', '카드 매출채권으로 납부'], ['취급제한', '다단계 업종, 유흥업종, 부동산관련 개발 및 시행업, 방문판매업, 무점포 사업장, 상품권, 매일 카드매출이 발생되지 않는 사업장 등']].map(([k, v]) => ({ k, lines: v.split('\n').map((t, i) => ({ t, bt: i ? '1px solid #222' : '0' })) })),
+      table: [['대상고객', '신용카드매출이 발생하는 개인(법인)사업자'], ['연 령', '20세(군필자) 이상 ~'], ['신용등급', 'NICE, KCB 등급 무관'], ['사업년수', '3개월이상 (신규 창업자 상담후 진행가능)'], ['월 매출', '월 가맹점 카드매출 1,500만원 이상 (예외가능)'], ['장래매출 선정산\n가능금액', '1천만원 ~ 최대 3억원\n(일매출*10배 이상 / 자가 보유시 가능금액 상향)'], ['솔루션 수수료', '정율제 또는 정액제 (업종별·선정산 금액별 상이)'], ['납부 방식', '카드 매출채권으로 납부'], ['취급제한', '다단계 업종, 유흥업종, 부동산관련 개발 및 시행업, 방문판매업, 무점포 사업장, 상품권, 매일 카드매출이 발생되지 않는 사업장 등']].map(([k, v]) => ({ k, lines: v.split('\n').map((t, i) => ({ t, bt: i ? '1px solid #222' : '0' })) })),
       f: F, onName: e => this.setState(s => ({ f: { ...s.f, name: e.target.value } })),
       phone2Pattern:F.p1==='010'?'[0-9]{4}':'[0-9]{3,4}', p1Opts: ['010', '011', '016', '017', '018', '019'], onP1: e => this.setState(s => ({ f: { ...s.f, p1: e.target.value } })),
       onP2: e => { const v = e.target.value.replace(/\D/g, '').slice(0, 4); this.setState(s => ({ f: { ...s.f, p2: v } })); },
