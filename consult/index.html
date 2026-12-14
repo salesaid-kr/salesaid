@@ -97,10 +97,20 @@ body{background:#F2F3F5;color:#111318;padding-bottom:calc(84px + env(safe-area-i
 .ap-form .cl-form-in{height:50px;font-size:16px}
 .ap-form .cl-submit{min-height:54px;font-size:18px}
 .ap-note{margin-top:8px;font-size:12px}
-.ap-lead{display:none}
+/* 2026-12-14 홈페이지 간편 상담처럼: 신청 양식을 화면 아래에 늘 고정 (문구·동의 영역은 그대로, 위치만 이동) */
+.ap-bar{display:none}
+.ap-form{position:fixed;left:0;right:0;bottom:var(--sa-kb,0px);z-index:40;max-width:560px;margin:0 auto;border:0;border-top:2px solid #0B0F1A;border-radius:18px 18px 0 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -10px 28px rgba(15,28,45,.16);opacity:1!important;transform:none!important}
+.ap-form .ap-h2{font-size:15px;margin:0 0 6px}
+.ap-form .ap-desc,.ap-form .ap-note{display:none}
+.ap-form .sa-rv,.ap-form.sa-rv{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+.ap-form #consult-form{display:grid!important;grid-template-columns:1fr 1fr;gap:6px 8px!important}
+.ap-form #consult-form>*{grid-column:1/-1}
+.ap-form #consult-form>input.cl-form-in{grid-column:auto;height:46px;font-size:16px;padding:0 12px}
+.ap-form .cl-form-row{margin:0 2px}
+.ap-form .cl-submit{min-height:50px;margin-top:0;font-size:17px}
+.ap-wrap{padding-bottom:4px}
+.ap-foot{padding-bottom:230px}
 .ap-big{width:fit-content;padding:0 4px;margin-left:-4px;line-height:1.12;background:linear-gradient(transparent 80%,#D7192D 80%,#D7192D 93%,transparent 93%)}
-.ap-bar{transition:transform .25s ease}
-.sa-form-in-view .ap-bar{transform:translateY(110%)}
 </style>
 </helmet>
 <div id="top">
@@ -291,7 +301,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script>/* 2026-12-14: 신청 양식이 화면에 보이는 동안 하단 "상담 신청하기" 바를 숨겨 신청 버튼을 가리지 않게 함 */(function(){var n=0;function go(){var f=document.getElementById('contact');if(!f){if(++n<50)setTimeout(go,200);return;}if(!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){document.documentElement.classList.toggle('sa-form-in-view',e[0].isIntersecting);},{threshold:0.3}).observe(f);}go();})();</script>
+<script>/* 2026-12-14: 휴대폰 키보드가 올라오면 고정 신청 양식도 키보드 위로 (홈페이지 간편 상담과 같은 방식) */(function(){var v=window.visualViewport;if(!v)return;function f(){var kb=Math.max(0,Math.round(window.innerHeight-v.height-v.offsetTop));document.documentElement.style.setProperty('--sa-kb',kb+'px');}v.addEventListener('resize',f);v.addEventListener('scroll',f);})();</script>
 </body>
 </html>
 
