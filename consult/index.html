@@ -78,6 +78,28 @@ body{background:#F2F3F5;color:#111318;padding-bottom:calc(84px + env(safe-area-i
 .ap-bar a svg{width:20px;height:20px}
 .ap-bar a:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 @media (min-width:768px){.ap-bar a{max-width:560px;margin:0 auto}}
+/* 2026-12-14 첫 화면 압축: 휴대폰 한 화면에 입력칸·신청 버튼까지 보이게 (문구는 그대로, 크기·간격만 조정) */
+.ap-hero{margin-top:10px;padding:16px 16px 0;border-radius:18px}
+.ap-logo{top:12px;right:12px;padding:4px 7px}.ap-logo img{height:22px}
+.ap-eyebrow{font-size:12px;padding:4px 10px;margin-bottom:8px}
+.ap-red{font-size:clamp(24px,7.4vw,36px);letter-spacing:-1px}
+.ap-big{margin-top:2px;font-size:clamp(40px,13vw,64px);letter-spacing:-2px}
+.ap-lead{margin-top:8px;font-size:14.5px;max-width:70%}
+.ap-hooks{gap:5px;margin:10px 0 8px;max-width:70%}
+.ap-hook{padding:4px 9px;font-size:12px;gap:4px}
+.ap-cmark{margin:0 0 12px;font-size:11px;max-width:70%}
+.ap-house{width:27%;max-width:150px;bottom:2px}
+.ap-notice{margin-top:6px;font-size:11px;line-height:1.45}
+.ap-form{margin-top:10px;padding:16px 16px 14px;border-radius:18px}
+.ap-h2{font-size:19px}
+.ap-desc{margin:3px 0 10px;font-size:13px}
+.ap-form #consult-form{gap:8px!important}
+.ap-form .cl-form-in{height:50px;font-size:16px}
+.ap-form .cl-submit{min-height:54px;font-size:18px}
+.ap-note{margin-top:8px;font-size:12px}
+.ap-lead{display:none}
+.ap-bar{transition:transform .25s ease}
+.sa-form-in-view .ap-bar{transform:translateY(110%)}
 </style>
 </helmet>
 <div id="top">
@@ -268,6 +290,7 @@ class Component extends DCLogic {
   }
 }
 </script>
+<script>/* 2026-12-14: 신청 양식이 화면에 보이는 동안 하단 "상담 신청하기" 바를 숨겨 신청 버튼을 가리지 않게 함 */(function(){var n=0;function go(){var f=document.getElementById('contact');if(!f){if(++n<50)setTimeout(go,200);return;}if(!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){document.documentElement.classList.toggle('sa-form-in-view',e[0].isIntersecting);},{threshold:0.3}).observe(f);}go();})();</script>
 </body>
 </html>
 
